@@ -1,4 +1,6 @@
 import {createClient} from "@supabase/supabase-js";
+import {injectSpeedInsights} from "@vercel/speed-insights";
+injectSpeedInsights();
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY,ready=!!(url&&key),db=ready?createClient(url,key):null;
 const $=id=>document.getElementById(id);let user,profile,page="overview";
 const pages=["overview","employees","attendance","leave","timesheets","payroll","recruitment","announcements","help"];
